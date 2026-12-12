@@ -1,0 +1,81 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=23mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs}
+\usepackage[unicode,colorlinks=true,urlcolor=blue,linkcolor=black,citecolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\T}{\mathbb T}
+\newcommand{\C}{\mathbb C}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\supp}{supp}
+\setlength{\parindent}{1.1em}
+\setlength{\parskip}{.23em}
+\author{Willy Nilsson\quad{\small(project direction)}\\[3pt]\small Technical work and manuscript by ChatGPT/Codex}
+\date{12 December 2026 \quad $\cdot$ \quad Version 1.0}
+
+\title{A daisy chain for every odd modulus}
+\begin{document}
+\maketitle
+\begin{abstract}
+A circular ordering of the units modulo $n$ is a daisy chain if the successive differences also list the units once each. We prove that such an ordering exists precisely for odd $n>1$, settling the extension proposed by Zhi-Wei Sun in Remark 1.4. The construction adjoins one prime power at a time. Its only exceptional odd prime is handled by choosing the first factor. A Lean proof covers both directions.
+\end{abstract}
+
+\section{The question}
+For $U(n)=(\Z/n\Z)^\times$ write $r=\varphi(n)$. A cycle $a_0,\ldots,a_{r-1}$ through $U(n)$ has a second list
+\[
+ a_0-a_1,\ a_1-a_2,\ \ldots,\ a_{r-2}-a_{r-1},\ a_{r-1}-a_0 .
+\]
+Preece introduced daisy chains and gave several constructions \cite{preece,more,four}. His difference convention reverses every sign, which permutes the units. Preece already treated prime powers \cite[Theorem 2.1]{preece}. Sun proved that case as well and asked whether the same conclusion holds for every odd modulus \cite[Theorem and Remark 1.4]{sun}.
+
+\begin{theorem}
+For each integer $n>1$ there is a cycle through $U(n)$ whose second list also enumerates $U(n)$ without repetition if and only if $n$ is odd.
+\end{theorem}
+
+The point of the construction is that a position in a short cycle can carry a full copy of another unit group. For example, take the short cycle $(1,2)$ modulo 3 and powers of 2 modulo 5. Chinese remaindering gives
+\[
+\begin{array}{c|rr|rr|rr|rr}
+\text{position}&0&1&0&1&0&1&0&1\\ \hline
+\bmod\ 3&1&2&1&2&1&2&1&2\\
+\bmod\ 5&1&4&2&3&4&1&3&2\\ \hline
+a\bmod 15&1&14&7&8&4&11&13&2\\
+\text{difference}&2&7&14&4&8&13&11&1
+\end{array}
+\]
+The last column includes the edge from 2 back to 1. All outgoing edges in the first position have one fixed first component, and all in the second have the other. Within each position the second component goes through all units.
+\newpage
+\section{Proof}
+If $n$ is even, every difference of units reduces to zero modulo two. A single edge already rules out the required cycle.
+
+For an odd prime power $P=p^e$ choose a generator $g$ of $U(P)$. Its image generates $U(p)$ since reduction is onto. In particular $1-g$ is a unit. With $s=\varphi(P)$ the cycle $g^0,\ldots,g^{s-1}$ works because its outgoing differences are $(1-g)g^j$, including the closing edge by $g^s=1$.
+
+Now suppose $a_0,\ldots,a_{r-1}$ works modulo odd $m>1$. Let $P$ be coprime to $m$ with $p\ge5$. In $U(mP)\simeq U(m)\times U(P)$ use the following order:
+\[
+ b_{jr+i}=(a_i,(-1)^i g^j),\quad 0\le i<r,\quad 0\le j<s .
+\]
+For each $i$ the second coordinates run through $U(P)$. The first coordinate of the outgoing difference is $a_i-a_{i+1\bmod r}$ and uniquely determines $i$. Its second coordinate is
+\[
+ \begin{cases}
+ 2(-1)^i g^j,&i<r-1,\\
+ -(1+g)g^j,&i=r-1 .
+ \end{cases}
+\]
+Indeed $r$ is even by pairing each unit with its negative. The next block starts at $g^{j+1}$, including $g^s=g^0$ at the last block. Both displayed multipliers are units since the reduction of $g$ has order $p-1>2$. Hence the differences enumerate the product as well.
+
+Start with the smallest prime's full power in $n$ and adjoin the remaining prime powers in increasing order. The prime 3, if present, occurs only in the base step. This proves the theorem. \hfill$\square$
+
+\paragraph{Formal scope.} In the accompanying Lean file, \texttt{Sun.next} increments the index or returns zero. The theorem \texttt{Sun.daisy\_iff\_odd} uses two equivalences from $\mathrm{Fin}(\varphi(n))$ to the units and equates their values after coercion to the ring by the displayed difference rule. Lean 4.33.1 reports only \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}. The theorem concerns modular units. The finite-ring generalization is separate.
+
+\small
+\paragraph{Contributions.} Willy Nilsson directed the project. ChatGPT/Codex developed the proof, formalization, checks and manuscript. No personal proof verification by Nilsson or external review is asserted. The historical search is incomplete.
+\begin{thebibliography}{9}
+\bibitem{preece} D. A. Preece, \href{https://ajc.maths.uq.edu.au/pdf/41/ajc_v41_p297.pdf}{Daisy chains---a fruitful combinatorial concept}, Australas. J. Combin. 41 (2008), 297--316.
+\bibitem{more} D. A. Preece, \href{https://ajc.maths.uq.edu.au/pdf/45/ajc_v45_p157.pdf}{Daisy chains with three generators}, Australas. J. Combin. 45 (2009), 157--174.
+\bibitem{four} D. A. Preece and E. R. Vaughan, \href{https://ajc.maths.uq.edu.au/pdf/49/ajc_v49_p077.pdf}{Daisy chains with four generators}, Australas. J. Combin. 49 (2011), 77--93.
+\bibitem{sun} Z.-W. Sun, \href{https://arxiv.org/abs/1309.1679}{Some new problems in additive combinatorics}, arXiv:1309.1679, p. 3.
+\end{thebibliography}
+\end{document}
