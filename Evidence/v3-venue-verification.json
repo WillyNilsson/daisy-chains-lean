@@ -1,0 +1,22 @@
+{
+  "paper_id": "certxiv:2612.00061",
+  "version": 3,
+  "source_commit_sha": "bc25d1614be38e1b040e18bd48adc36bb43410d4",
+  "verification_job": {
+    "job_id": "job-c9852393d83c",
+    "paper_id": "certxiv:2612.00061",
+    "repo_url": "https://github.com/WillyNilsson/daisy-chains-lean",
+    "target_tcb": "TCB-0",
+    "runner_kind": "github-actions",
+    "status": "verified",
+    "commit_sha": "bc25d1614be38e1b040e18bd48adc36bb43410d4",
+    "earned_tcb": "TCB-0",
+    "proof_system": "Lean 4 (v4.33.1)",
+    "merkle_root": "1a1cdccbcadf8b4e5188cfaf0bceed24e3a1f241ac15cd2c97801af5c80ebb61",
+    "report_url": "/objects/verifications/job-c9852393d83c/DNIYA5UHW4UJC2BAFPA743PPE7/report.json",
+    "log_text": "Commit: bc25d1614be38e1b040e18bd48adc36bb43410d4\nFiles hashed: 26 \u00b7 SHA-256 Merkle Root: 1a1cdccbcadf8b4e5188cfaf0bceed24e3a1f241ac15cd2c97801af5c80ebb61\n[lean] certxiv.json lists 1 Lean folder to build.\n[machine] before lake build: memory 7.7 GB total, 6.8 GB available, disk 16.4 GB free.\n[lake build] exit 0 (peak memory 2.5 GB)\n  | t, Classical.choice, Quot.sound]\n  | info: DaisyChains.lean:339:0: 'Sun.daisy_iff_odd' depends on axioms: [propext, Classical.choice, Quot.sound]\n  | \u2139 [2200/2203] Built Target (2.6s)\n  | info: Target.lean:8:0: 'Sun.daisy_iff_odd' depends on axioms: [propext, Classical.choice, Quot.sound]\n  | info: Target.lean:9:0: 'Submission.odd_modulus_classification' depends on axioms: [propext, Classical.choice, Quot.sound]\n  | \u2139 [2202/2203] Built Wheel (3.4s)\n  | info: Wheel.lean:194:0: 'DaisyOrder.digit_one' depends on axioms: [propext, Classical.choice, Quot.sound]\n  | info: Wheel.lean:195:0: 'DaisyOrder.prepend' depends on axioms: [propext, Classical.choice, Quot.sound]\n  | info: Wheel.lean:196:0: 'DaisyOrder.Wheel.criterion' depends on axioms: [propext, Classical.choice, Quot.sound]\n  | Build completed successfully (2203 jobs).\n[leanchecker] exit 0 (peak memory 3.2 GB)\n  | $ lake env leanchecker DaisyChains Prefix Target Wheel\n[lean-build] 4 Lean files compiled; 27 theorems in them were checked by the kernel.\n[scripts] certxiv.json lists 2 checks to run.\n[docker(--network=none,cap-drop=ALL,ro)] cycles.py -> exit 0\n  | ownload complete\n  | 40748add9f4f: Download complete\n  | e3e428093f5e: Download complete\n  | 111e8faa2bc5: Download complete\n  | 40748add9f4f: Pull complete\n  | 30cf67d7101c: Pull complete\n  | 286d8c291daa: Pull complete\n  | e3e428093f5e: Pull complete\n  | Digest: sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016\n  | Status: Downloaded newer image for python:3.12-slim\n  | Preece and Vaughan: seven six-order examples and the 91, 571 and 73 tests PASS\n  | n=3..90: 6115 unordered generator tuples, 31639 orders, 1049 successful, 342 merges out of 736 adjacencies, 2084 splits, 256 order-three checks; all totals asserted\n[docker(--network=none,cap-drop=ALL,ro)] verify_family.py -> exit 0\n  | twists 15 (2, 4, 1)\n  | twists 45 (2, 4, 1)\n  | twists 75 (2, 4, 1)\n  | twists 105 (4, 24, 2)\n  | twists 315 (12, 72, 8)\n  | twists 35 (2, 4, 1)\n  | twists 175 (2, 4, 1)\n  | twists 385 (4, 24, 2)\n  | Modulo 15 negative and positive controls PASS; modulo 15015: 24 orders PASS\n  | Finite family totals (tuples, orders, successes): (30, 140, 17)\n  | General maximality remains a written theorem; these are finite exact tests.",
+    "created_at": "2026-12-13T19:45:20+00:00",
+    "started_at": "2026-12-13T19:53:04+00:00",
+    "finished_at": "2026-12-13T19:53:04+00:00"
+  }
+}

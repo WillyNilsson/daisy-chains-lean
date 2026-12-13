@@ -23,7 +23,7 @@
 \setlength{\parindent}{1.1em}
 \setlength{\parskip}{.23em}
 \author{Willy Nilsson\quad{\small(project direction)}\\[3pt]\small Technical work and manuscript by ChatGPT/Codex}
-\date{13 December 2026 \quad $\cdot$ \quad Revised manuscript}
+\date{13 December 2026 \quad $\cdot$ \quad Revision 4}
 
 \title{A daisy chain for every odd modulus\\[4pt]\large Ordering, merging and splitting the generators}
 \begin{document}
@@ -67,7 +67,7 @@ The domain excludes $n=1$. If the zero ring is allowed, its unique element is a 
 Preece introduced daisy chains and proved the prime-power case \cite[pp.~297--299, Theorem 2.1]{preece}. His Theorem 5.1 gives a different conditional construction using cosets, including examples for products of three primes below 300. His next paper \cite[Note 1.2 and Theorem 3.1]{more} treats three-generator cases, including $105,165,195,231,255,273,315,345$. In Theorem 3.1 the orders of $x,y,-1$ are $\varphi(n)/6,3,2$, with extra coset and congruence conditions. Example 3.1 takes $x=19$, $y=16$ modulo 91. Preece and Vaughan \cite[pp.~78--79, 89--93]{four} define the direct-product listings used below, discuss refinements and lifts, and exhibit reorderable generators. Sun's Theorem 1.4 and Remark 1.4 \cite[p.~3]{sun} ask for the odd prime-power conclusion with the sole assumption that $n>2$ is odd. Theorem~\ref{sun} answers that precise question. Section 1 restates the already released proof \cite{v1}. The ordering and refinement criteria are the subject of this revision.
 
 \section{An exact test for each order}
-Let $R$ be a finite commutative ring with identity. Fix an internal direct product
+Let $R$ be a finite commutative ring with identity. Fix a nonempty internal direct product, with $k\ge1$,
 \[
  G=R^\times=\langle z_1\rangle\times\cdots\times\langle z_k\rangle,
  \qquad d_j=\operatorname{ord}(z_j)>1 .
@@ -157,10 +157,10 @@ The quotient of $U(n)$ by squares has dimension $k$ over $\mathbb F_2$, proving 
 The success condition is necessary for the maximality assertion. For $n=15$, choose $g_1=2$ modulo 3 and $g_2=2$ modulo 5. The twist $\zeta_2=1$ gives generators $(11,7)$ modulo 15 and neither order works. The twist $\zeta_2=-1$ gives $(14,7)$; precisely the order with $14$ fastest works. Both choices satisfy $\zeta_2^{d_1}=1$ and use the minimum number of factors.
 
 For example, modulo $15015=3\cdot5\cdot7\cdot11\cdot13$, the tuple
-$(15014,6007,6436,1366,6931)$ works with all 24 permutations of the last four entries. Forgetting any nonempty subset of the slower prime-power coordinates makes their generators trivial and preserves all other orders and the chain property, giving weak lifts in the terminology of \cite[Section 5]{four}. The condition $3\mid n$ in the permutation bound is meaningful. Both orders of $16,63$ work modulo 73.
+$(15014,6007,6436,1366,6931)$ works with all 24 permutations of the last four entries. To drop slower prime-power coordinates, reduce the generators modulo the product of the retained prime powers, discard the now-trivial generators, and rebuild the mixed-radix counter from the surviving factors. Their orders are unchanged and Theorem~\ref{fam} gives a daisy chain for this smaller modulus. Termwise reduction of the original longer list retains repeated units; the shorter chain is the rebuilt counter. The original chain is a weak lift of this chain in the terminology of \cite[Section 5]{four}. The condition $3\mid n$ in the permutation bound is meaningful. Both orders of $16,63$ work modulo 73.
 
 \paragraph{How many lists this gives.}
-For a fixed choice of the first prime power, the number of distinct directed lists starting at one in this family, counting all primitive roots, allowed twists and slow orders, is
+For a fixed choice of the first prime power, the number of distinct directed daisy lists starting at one in this family, counting all primitive roots, twists satisfying \eqref{ztest}, and slow orders, is
 \[
  (k-1)!\prod_{i=1}^k\varphi(d_i)
  \prod_{i=2}^k \gcd(d_1,p_i^{e_i-1})
@@ -173,13 +173,13 @@ The condition $\zeta_i^{d_1}=1$ gives a cyclic subgroup whose reduction modulo $
 The public Lean 4.33.1 result \texttt{Sun.daisy\_iff\_odd} uses two equivalences from $\mathrm{Fin}(\varphi(n))$ to the units. Its successor \texttt{Sun.next} includes the wrap in Theorem~\ref{sun}. In the new files, \texttt{DaisyOrder.Flag.criterion} proves the subgroup test for an abstract nested flag, and \texttt{DaisyOrder.ring\_criterion} handles coercion into a commutative ring. The recursive constructors \texttt{single} and \texttt{prepend} build mixed-radix counters from finite cyclic factors, including every carry. The theorem \texttt{DaisyOrder.Wheel.criterion} transports the counter through a multiplicative equivalence to $R^\times$ and permits a fixed rescaling of its vertices. Its digits use $g^{h+1}$ so a maximal digit equals one. Multiplying by the inverse product of the generators gives the convention in Section 2. Level $j$ in Lean fixes the first $j+1$ coordinates at one after normalization. The constructor and theorem statements give the mixed-radix instances for each finite product. The interpretation above, the corollaries, the family and the counts are written arguments. A separate paper treats noncyclic ring factors without using this criterion.
 
 \paragraph{Finite comparisons.}
-Direct enumeration gave agreement on 31,639 generator orders from 6,115 unordered tuples of generators with a unique product representation for $3\le n\le90$, of which 1,049 orders work. Different primitive generators can describe the same cyclic subgroup, so 6,115 is not a count of distinct subgroup decompositions. The script \texttt{cycles.py} checked 2,084 splits, 736 adjacent positions (342 coprime mergers) and the order-three criterion in 256 cases, and now asserts all seven aggregate totals. It also checked the seven six-order examples and the two orders modulo $571$ in \cite[\S6]{four}, as well as the cases $91$ and $73$ above. A second script, \texttt{verify\_family.py}, constructs the mixed-radix cycles directly to test the twist condition, the modulo-15 negative control and the 24 orders modulo 15015. These finite comparisons supplement the proofs.
+Direct enumeration gave agreement on 31,639 generator orders from 6,115 unordered tuples of generators with a unique product representation for $3\le n\le90$, of which 1,049 orders work. Different primitive generators can describe the same cyclic subgroup, so 6,115 is not a count of distinct subgroup decompositions. The script \texttt{cycles.py} checked 2,084 splits, 736 adjacent positions (342 coprime mergers) and the order-three criterion in 256 cases, and asserts all seven aggregate totals. It also checked the seven six-order examples and the two orders modulo $571$ in \cite[\S6]{four}, as well as the cases $91$ and $73$ above. The independent direct-cycle checker \texttt{verify\_family.py} now exhausts every primitive root and power-admissible twist for 11 small prime-power tuples, including single factors: 255 generating tuples give 1,203 tested orders and 149 distinct successful lists, matching the formula in each case without duplication. It retains the modulo-15 negative control and all 24 orders modulo 15015, and checks 41 rebuilt counters after dropping slower coordinates. A separate control verifies that termwise reduction retains repetitions. These finite comparisons supplement the general proofs.
 
 \paragraph{Scope of the public record.}
-The \href{https://certxiv.org/api/v1/papers/certxiv:2612.00061v1}{version-one record} reports a successful sandboxed Lean 4.33.1 replay at source revision \texttt{1ea904cd8f}. That result covers Theorem~\ref{sun}. The ordering results and subsequent calculations were added later. The local checks for this revision report the axiom lists for the modular theorem and the ordering criterion separately.
+The \href{https://certxiv.org/abs/certxiv:2612.00061v3}{version-three record} reports TCB-0 verification at source revision \texttt{bc25d1614b}. Its venue job \texttt{job-c9852393d83c} compiled all four local Lean modules, recorded 27 theorem declarations, and replayed those modules with Lean's kernel against pinned imported objects. All four proof sources and the dependency pins are unchanged in this revision. The interpretation and further written results remain bounded by the formal scope above. The repository records the venue receipt, precise source hashes, additional finite checks and a page-by-page audit of the historical passages cited here.
 
 \paragraph{Contributions.}
-Willy Nilsson directed the project. ChatGPT/Codex developed the construction, general criterion, checks, formalization and writing. The earlier theorem has a public certificate \cite{v1}. The new material has been checked locally. No new public verification, independent human validation or exhaustive historical priority assertion is implied.
+Willy Nilsson directed the project. ChatGPT/Codex developed the construction, general criterion, checks, formalization and writing. This revision responds to the version-three AI review by clarifying the projection and counting statements and extending the finite tests. The venue's formal verification covers the named Lean statements. Independent human validation and exhaustive historical priority review have not been performed.
 \small
 \begin{thebibliography}{9}
 \bibitem{preece} D. A. Preece, \href{https://ajc.maths.uq.edu.au/pdf/41/ajc_v41_p297.pdf}{Daisy chains---a fruitful combinatorial concept}, Australas. J. Combin. 41 (2008), 297--316.

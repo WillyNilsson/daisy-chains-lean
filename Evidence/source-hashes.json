@@ -8,7 +8,7 @@
   "lake-manifest.json": "d51af914822b2820beb5c9ef9116bb0ea1284100ddec9b406e7d05ce495582ad",
   "lakefile.toml": "655c32e1a4222d467931f1add40d4ab38227c1da3cf177f2e957459c7255144e",
   "lean-toolchain": "3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71",
-  "source.pdf": "97f0a593db5b5340338eb953c57ab0af7958ff843583f2ada241319d8ffeb221",
-  "source.tex": "3bf21a5ea9def84205bee071bd0b6870e56c250786eb820ce9945670e167acbb",
-  "verify_family.py": "e2d1390560401fe770a7b52bac9a8d1733ac0031f5ef6e4d8280ce7a376c7a26"
+  "source.pdf": "f88ff72b2f17536db36c2b57752feb72075c44f73512d35a3e9470d5c4e85d2b",
+  "source.tex": "08b4392f62b51d71a005fa7aa36a5c873b1a436ba354ca869de0cc646abbd0f9",
+  "verify_family.py": "058d8860f03fd8e9dd2e352acabdb37ff323f7d6f7d213b8b85f5c83f1b34a51"
 }

@@ -1,4 +1,16 @@
-# Submission preparation changes
+# Revision history and reproduction
+
+## Version 4: response to the version-three AI review
+
+The prefix criterion now explicitly assumes at least one cyclic factor. The directed-list count explicitly counts successful twists, not every twist satisfying only the power constraint. Dropping prime-power coordinates now specifies reducing the generators, removing trivial factors and rebuilding the shorter counter. Direct termwise reduction of the original list retains repetitions.
+
+The independent family checker now runs every primitive root and every power-admissible twist in eleven small cases, including single cyclic factors. Its 255 tuples give 1,203 orders and 149 distinct successful lists; every case matches the formula and every aggregate total is asserted. It checks 41 rebuilt projections and includes a negative control for the repeated units in direct projection. The original checks remain intact.
+
+The cited historical statements have been checked directly against the four primary PDFs, including the exact printed pages, theorem numbers, conventions and examples. `Evidence/primary-source-audit.md` records those bounded checks. `Evidence/review-response.md` maps each material review point to its correction or scope clarification.
+
+All Lean files and dependency pins are byte-identical to version 3, which certXiv verified at TCB-0 at commit `bc25d1614be38e1b040e18bd48adc36bb43410d4` in job `job-c9852393d83c`. That venue result is historical evidence for the unchanged formal sources, not a claim that the new prose or numerical additions received the same version-three review.
+
+## Version 3: successful-twist correction and explicit replay targets
 
 Base commit: `9ca1f492ae1b2e494054f89d65960c114ec0c34e`.
 Audit date: 13 December 2026.
@@ -31,4 +43,4 @@ tectonic source.tex
 
 The explicit module arguments are intentional. Lean 4.33.1's default checker derives a module prefix from the package name; this project has several top-level modules. Check all four. `--fresh` is a stronger optional replay that also rechecks imported declarations and needs more time and memory.
 
-This preparation branch has not been submitted to certXiv. It preserves the attribution that Willy Nilsson directed the project and ChatGPT/Codex performed the technical work.
+Version 3 was published and independently compiled by certXiv. Every revision preserves the attribution that Willy Nilsson directed the project and ChatGPT/Codex performed the technical work.
