@@ -31,6 +31,7 @@ def literature():
 
 def orders():
     total=unordered=success=merges=splits=attempts=three=0
+    subset_checks=block_checks=block_partitions=0
     for n in range(3,91):
         U={x for x in range(1,n) if gcd(n,x)==1}
         def cyc(z):
@@ -66,12 +67,55 @@ def orders():
                 tail=set(extend(tail,z))
             assert actual==good,(n,G)
             return actual
+        def subset_count(G):
+            k=len(G)
+            p=1
+            for z in G:p=p*z%n
+            B=(1-p)%n
+            if B not in U:return 0
+            W=[0]*(1<<k)
+            W[0]=1
+            for mask in range(1,1<<k):
+                p=1
+                tail={1}
+                for j,z in enumerate(G):
+                    if mask>>j&1:p=p*z%n
+                    else:tail=set(extend(tail,z))
+                if (1-p)*pow(B,-1,n)%n in tail:
+                    W[mask]=sum(W[mask^(1<<j)] for j in range(k) if mask>>j&1)
+            return W[-1]
+        def block_count(G):
+            k=len(G)
+            degrees=[len(C[z]) for z in G]
+            count=[1]
+            for j in range(1,k+1):
+                count.append(sum(count[i] for i in range(j)
+                                 if all(gcd(degrees[a],degrees[b])==1
+                                        for a in range(i,j) for b in range(a+1,j))))
+            actual=0
+            for cuts in range(1<<(k-1)):
+                merged=[]
+                p=1
+                for j,z in enumerate(G):
+                    p=p*z%n
+                    if j==k-1 or cuts>>j&1:
+                        merged.append(p)
+                        p=1
+                L=[1]
+                for z in merged:L=[x*y%n for y in cyc(z) for x in L]
+                actual+=len(L)==len(U) and set(L)==U and {(x-y)%n for x,y in zip(L,L[1:]+L[:1])}==U
+            assert count[-1]==actual,(n,G,'block recurrence')
+            return 1<<(k-1)
         for g in all_sets((),[1]):
             unordered+=1
+            successful_orders=0
             for G in permutations(g):
                 total+=1
                 if not check(G):continue
                 success+=1
+                successful_orders+=1
+                block_partitions+=block_count(G)
+                block_checks+=1
                 F=1
                 B=1
                 for z in G:B=B*z%n
@@ -98,11 +142,15 @@ def orders():
                             three+=1
                         splits+=1
                     F=F*z%n
+            assert subset_count(g)==successful_orders,(n,g,'subset recurrence')
+            subset_checks+=1
     actual=(unordered,total,success,merges,attempts,splits,three)
     expected=(6115,31639,1049,342,736,2084,256)
     if actual != expected:
         raise ValueError(f'Published aggregate totals differ: {actual} != {expected}')
     print('n=3..90:',unordered,'unordered generator tuples,',total,'orders,',success,'successful,',merges,'merges out of',attempts,'adjacencies,',splits,'splits,',three,'order-three checks; all totals asserted')
+    assert (subset_checks,block_checks)==(6115,1049)
+    print('Recurrences checked:',subset_checks,'subset counts,',block_checks,'block counts,',block_partitions,'direct block partitions')
 if __name__=='__main__':
     if not __debug__:raise RuntimeError('Assertions required')
     literature()

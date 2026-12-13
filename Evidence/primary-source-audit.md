@@ -35,3 +35,7 @@ These SHA-256 values identify the exact primary files read. They are not mathema
 | Sun v9 | `585d2be6067c015021ceb741710b1cbb1ad46d1c71eeef33455c96e81aaba417` |
 
 The venue's bibliographic index did not match the three Preece references. Direct inspection of the journal's primary PDFs resolves the cited local passages; it does not turn an unresolved index match into an independently verified bibliographic identifier.
+
+## Version-five locator follow-up
+
+The original Preece 2008 PDF, printed pages 303–304, states Theorem 4.1 for n=p^i q^j with distinct odd primes, xi(n)=4 and the additional generator/congruence conditions. Printed pages 310–311 state Theorem 5.1 for p^i q^j or pqr under its coset hypotheses. The original Preece–Vaughan 2011 PDF, printed page 79, displays the modulo-91 tuple (8,79,27,16). These readings use the same PDF fingerprints recorded above.

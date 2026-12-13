@@ -1,0 +1,3 @@
+Preece and Vaughan: seven six-order examples and the 91, 571 and 73 tests PASS
+n=3..90: 6115 unordered generator tuples, 31639 orders, 1049 successful, 342 merges out of 736 adjacencies, 2084 splits, 256 order-three checks; all totals asserted
+Recurrences checked: 6115 subset counts, 1049 block counts, 1877 direct block partitions

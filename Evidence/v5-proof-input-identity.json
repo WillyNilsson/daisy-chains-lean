@@ -1,0 +1,53 @@
+{
+  "public_base_commit": "8e5fe02073dda1f0782b16ac3d549a447d624fbf",
+  "unchanged_proof_and_build_inputs": [
+    {
+      "path": "DaisyChains.lean",
+      "sha256": "cca5829588f696d1f0566e80e558539c06e11f7c1838c162825c1e72c442f51c"
+    },
+    {
+      "path": "Prefix.lean",
+      "sha256": "415a93d93d0fd506ce1a56b8f16d8d63b96d38144b9adbfdc0b83be0b5630405"
+    },
+    {
+      "path": "Target.lean",
+      "sha256": "591b903e83e5041867a5c1ae5b5f8b4bae3c40a8a4df19a74e2a36e23ec637af"
+    },
+    {
+      "path": "Wheel.lean",
+      "sha256": "01ba7487a39636a7c4c082f6f1139406fc7f8f6d1f34c090ec8912e4d38d4cbe"
+    },
+    {
+      "path": "certxiv.json",
+      "sha256": "9dde11199603b60fb4a0c652869cec97d68c5da67aacb8e52880a486ce0c5a19"
+    },
+    {
+      "path": "lake-manifest.json",
+      "sha256": "d51af914822b2820beb5c9ef9116bb0ea1284100ddec9b406e7d05ce495582ad"
+    },
+    {
+      "path": "lakefile.toml",
+      "sha256": "655c32e1a4222d467931f1add40d4ab38227c1da3cf177f2e957459c7255144e"
+    },
+    {
+      "path": "lean-toolchain",
+      "sha256": "3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71"
+    }
+  ],
+  "all_inputs_unchanged": true,
+  "new_lean_run": false,
+  "scope": "Prose and finite evidence revision; prior formal receipts retain their original scope.",
+  "manuscript": {
+    "source.tex": "20655508c5e29bc93a73ba6ce07ff03c9b4c706e14b6212219a70b66b979f135",
+    "source.pdf": "2b1911a4be090ac90410443977dd7eed2610879771042e12a6bc52a06e898038"
+  },
+  "pdf_pages": 6,
+  "visual_review": {
+    "changed_pages_inspected": [
+      1,
+      3,
+      5
+    ],
+    "result": "PASS: no clipping, missing glyphs, or overlapping text observed"
+  }
+}

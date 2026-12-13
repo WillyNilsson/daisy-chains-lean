@@ -1,5 +1,9 @@
 # Revision history and reproduction
 
+## Version 5: response to the version-four AI review
+
+The abstract includes the necessary unit condition on B, including the single-factor case. The order-two obstruction follows directly from the last proper-prefix test for any independent generator orders; nontrivial coprime splits require both factors greater than one. Historical context includes Preece’s conditional two-prime-power constructions and the precise printed page for the modulo-91 tuple. Finite checks now evaluate both counting recurrences and include the five-lift modulo-275 case. All Lean sources and dependency pins are unchanged.
+
 ## Version 4: response to the version-three AI review
 
 The prefix criterion now explicitly assumes at least one cyclic factor. The directed-list count explicitly counts successful twists, not every twist satisfying only the power constraint. Dropping prime-power coordinates now specifies reducing the generators, removing trivial factors and rebuilding the shorter counter. Direct termwise reduction of the original list retains repetitions.

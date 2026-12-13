@@ -169,6 +169,12 @@ def run():
         all_totals = [x + y for x, y in zip(all_totals, result)]
     print('All-root totals (tuples, orders, distinct successful lists):', tuple(all_totals))
     require(tuple(all_totals) == (255, 1203, 149), 'All-root aggregate totals changed')
+    # Here gcd(d1, 25/5)=5: one admissible residue has five distinct lifts.
+    multiple_lifts = test_all_roots(((11, 11), (5, 25)))
+    require(multiple_lifts == (320, 640, 160), 'Multiple-lift totals changed')
+    require(len([z for z in units(25) if pow(z, 10, 25) == 1 and z % 5 == 4]) == 5,
+            'The new case must exercise five lifts of an admissible residue')
+    print('Multiple-lift all-root case modulo 275:', multiple_lifts)
     projection_count = test_rebuilt_projections()
     require(projection_count == 41, 'Rebuilt projection total changed')
     print('Rebuilt coordinate projections checked:', projection_count)
