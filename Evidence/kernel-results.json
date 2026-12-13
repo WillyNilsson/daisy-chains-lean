@@ -1,0 +1,26 @@
+[
+  {
+    "module": "DaisyChains",
+    "exit_code": 0,
+    "seconds": 6.6,
+    "max_child_rss_KiB": 2161048
+  },
+  {
+    "module": "Prefix",
+    "exit_code": 0,
+    "seconds": 3.345,
+    "max_child_rss_KiB": 2214336
+  },
+  {
+    "module": "Wheel",
+    "exit_code": 0,
+    "seconds": 7.14,
+    "max_child_rss_KiB": 2214336
+  },
+  {
+    "module": "Target",
+    "exit_code": 0,
+    "timing_recorded": false,
+    "note": "Replayed after adding Submission.odd_modulus_classification. See target-build.log and daisy-kernel-Target.log."
+  }
+]

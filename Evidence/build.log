@@ -1,0 +1,13 @@
+ℹ [2196/2203] Built Prefix (6.3s)
+info: Prefix.lean:178:0: 'DaisyOrder.Flag.criterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Prefix.lean:179:0: 'DaisyOrder.ring_criterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2198/2203] Built DaisyChains (2.7s)
+info: DaisyChains.lean:311:0: 'Sun.reduced_residue_cycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: DaisyChains.lean:339:0: 'Sun.daisy_iff_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2200/2203] Built Wheel (2.2s)
+info: Wheel.lean:194:0: 'DaisyOrder.digit_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Wheel.lean:195:0: 'DaisyOrder.prepend' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Wheel.lean:196:0: 'DaisyOrder.Wheel.criterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2202/2203] Built Target (1.8s)
+info: Target.lean:7:0: 'Sun.daisy_iff_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (2203 jobs).

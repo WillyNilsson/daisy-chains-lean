@@ -1,0 +1,15 @@
+cycles.py
+Preece and Vaughan: seven six-order examples and the 91, 571 and 73 tests PASS
+n=3..90: 6115 unordered generator tuples, 31639 orders, 1049 successful, 342 merges out of 736 adjacencies, 2084 splits, 256 order-three checks; all totals asserted
+verify_family.py
+twists 15 (2, 4, 1)
+twists 45 (2, 4, 1)
+twists 75 (2, 4, 1)
+twists 105 (4, 24, 2)
+twists 315 (12, 72, 8)
+twists 35 (2, 4, 1)
+twists 175 (2, 4, 1)
+twists 385 (4, 24, 2)
+Modulo 15 negative and positive controls PASS; modulo 15015: 24 orders PASS
+Finite family totals (tuples, orders, successes): (30, 140, 17)
+General maximality remains a written theorem; these are finite exact tests.

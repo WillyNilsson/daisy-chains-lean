@@ -98,7 +98,11 @@ def orders():
                             three+=1
                         splits+=1
                     F=F*z%n
-    print('n=3..90:',unordered,'decompositions,',total,'orders,',success,'successful,',merges,'merges out of',attempts,'adjacencies,',splits,'splits,',three,'order-three checks')
+    actual=(unordered,total,success,merges,attempts,splits,three)
+    expected=(6115,31639,1049,342,736,2084,256)
+    if actual != expected:
+        raise ValueError(f'Published aggregate totals differ: {actual} != {expected}')
+    print('n=3..90:',unordered,'unordered generator tuples,',total,'orders,',success,'successful,',merges,'merges out of',attempts,'adjacencies,',splits,'splits,',three,'order-three checks; all totals asserted')
 if __name__=='__main__':
     if not __debug__:raise RuntimeError('Assertions required')
     literature()

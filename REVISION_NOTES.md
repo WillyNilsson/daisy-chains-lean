@@ -1,0 +1,34 @@
+# Submission preparation changes
+
+Base commit: `9ca1f492ae1b2e494054f89d65960c114ec0c34e`.
+Audit date: 13 December 2026.
+
+## Mathematical correction
+
+The extremal-family statement previously allowed every twist satisfying the order constraint, then stated that the number of successful permutations was maximal when 3 divides the modulus. That final assertion requires the additional successful-twist condition already derived in the proof. Modulo 15, the allowed twist 1 gives the minimum-size generating tuple (11, 7), but neither order is successful. The twist -1 gives (14, 7), with precisely one successful order.
+
+The theorem now states the complete alternative: successful twists give all slow permutations; failed twists give none. Maximality is explicitly restricted to successful twists. The existence theorem and the formal prefix criterion are unchanged.
+
+## Presentation and replay changes
+
+The abstract specifies the mixed-radix counter convention and says that the one-extra-test statement concerns a binary coprime split. The enumeration is described as generator tuples rather than distinct subgroup decompositions. All seven enumeration totals are now checked, so a change in those numbers causes a failing exit status. A separate direct-cycle checker tests the family, including the counterexample to the earlier wording. The expanded odd-modulus target has a public theorem name.
+
+The root `certxiv.json` explicitly selects both numerical scripts and the Lean project. `references.bib` gives machine-readable titles and source links. `CLAIM_MAP.md` distinguishes formal theorems from written corollaries and finite evidence. Evidence files record the source hashes and fresh local build and kernel results.
+
+## Reproduction
+
+```sh
+python3 -I -S -B cycles.py
+python3 -I -S -B verify_family.py
+lake exe cache get
+lake build
+lake env leanchecker -v DaisyChains
+lake env leanchecker -v Prefix
+lake env leanchecker -v Wheel
+lake env leanchecker -v Target
+tectonic source.tex
+```
+
+The explicit module arguments are intentional. Lean 4.33.1's default checker derives a module prefix from the package name; this project has several top-level modules. Check all four. `--fresh` is a stronger optional replay that also rechecks imported declarations and needs more time and memory.
+
+This preparation branch has not been submitted to certXiv. It preserves the attribution that Willy Nilsson directed the project and ChatGPT/Codex performed the technical work.

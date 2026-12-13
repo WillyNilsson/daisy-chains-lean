@@ -1,0 +1,14 @@
+ℹ [2196/2203] Replayed DaisyChains
+info: DaisyChains.lean:311:0: 'Sun.reduced_residue_cycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: DaisyChains.lean:339:0: 'Sun.daisy_iff_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2198/2203] Replayed Prefix
+info: Prefix.lean:178:0: 'DaisyOrder.Flag.criterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Prefix.lean:179:0: 'DaisyOrder.ring_criterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2200/2203] Replayed Wheel
+info: Wheel.lean:194:0: 'DaisyOrder.digit_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Wheel.lean:195:0: 'DaisyOrder.prepend' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Wheel.lean:196:0: 'DaisyOrder.Wheel.criterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2202/2203] Built Target (4.6s)
+info: Target.lean:8:0: 'Sun.daisy_iff_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Target.lean:9:0: 'Submission.odd_modulus_classification' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (2203 jobs).

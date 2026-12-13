@@ -3,6 +3,11 @@
     {
       "run": "cycles.py",
       "timeout_seconds": 90
+    },
+    {
+      "run": "verify_family.py",
+      "timeout_seconds": 90
     }
-  ]
+  ],
+  "lean": ["."]
 }
