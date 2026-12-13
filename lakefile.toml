@@ -1,6 +1,6 @@
 name = "noteworthy_math_proofs"
-defaultTargets = ["DaisyChains"]
-version = "0.1.0"
+defaultTargets = ["DaisyChains", "Prefix", "Wheel", "Target"]
+version = "1.2.0"
 
 [[require]]
 name = "mathlib"
@@ -9,3 +9,12 @@ rev = "0df444a360eaa60ab8c11dca51a86af692955474"
 
 [[lean_lib]]
 name = "DaisyChains"
+
+[[lean_lib]]
+name = "Prefix"
+
+[[lean_lib]]
+name = "Wheel"
+
+[[lean_lib]]
+name = "Target"

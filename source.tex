@@ -13,69 +13,177 @@
 \newcommand{\abs}[1]{\lvert #1\rvert}
 \DeclareMathOperator{\tr}{tr}
 \DeclareMathOperator{\supp}{supp}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\E}{\mathbb E}
+\newcommand{\N}{\mathbb N}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\diam}{\operatorname{diam}}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
 \setlength{\parindent}{1.1em}
 \setlength{\parskip}{.23em}
 \author{Willy Nilsson\quad{\small(project direction)}\\[3pt]\small Technical work and manuscript by ChatGPT/Codex}
-\date{12 December 2026 \quad $\cdot$ \quad Version 1.0}
+\date{13 December 2026 \quad $\cdot$ \quad Revised manuscript}
 
-\title{A daisy chain for every odd modulus}
+\title{A daisy chain for every odd modulus\\[4pt]\large Ordering, merging and splitting the generators}
 \begin{document}
 \maketitle
 \begin{abstract}
-A circular ordering of the units modulo $n$ is a daisy chain if the successive differences also list the units once each. We prove that such an ordering exists precisely for odd $n>1$, settling the extension proposed by Zhi-Wei Sun in Remark 1.4. The construction adjoins one prime power at a time. Its only exceptional odd prime is handled by choosing the first factor. A Lean proof covers both directions.
+A circular ordering of the units modulo $n$ is a daisy chain if its successive differences also list the units once each. For $n>1$ we give the all-odd construction conjectured by Zhi-Wei Sun. For cycles obtained from a direct product of cyclic groups we characterize all successful orders of the generators by one subgroup test per proper prefix. This answers a question raised by Preece and Vaughan and gives a single test for any coprime refinement. An explicit family uses the least possible number of cyclic factors. When $3\mid n$ it attains the largest possible number of successful permutations for that number of factors.
 \end{abstract}
 
-\section{The question}
-For $U(n)=(\Z/n\Z)^\times$ write $r=\varphi(n)$. A cycle $a_0,\ldots,a_{r-1}$ through $U(n)$ has a second list
-\[
- a_0-a_1,\ a_1-a_2,\ \ldots,\ a_{r-2}-a_{r-1},\ a_{r-1}-a_0 .
-\]
-Preece introduced daisy chains and gave several constructions \cite{preece,more,four}. His difference convention reverses every sign, which permutes the units. Preece already treated prime powers \cite[Theorem 2.1]{preece}. Sun proved that case as well and asked whether the same conclusion holds for every odd modulus \cite[Theorem and Remark 1.4]{sun}.
+\section{A short proof of the existence theorem}
+Write $U(n)=(\Z/n\Z)^\times$ and $r=\varphi(n)$. Given a list $a_0,\ldots,a_{r-1}$ of all its elements, use indices modulo $r$ in forming $a_i-a_{i+1}$. The final entry is $a_{r-1}-a_0$. These are Sun's signs. Preece's forward differences give the equivalent condition since negation permutes $U(n)$.
 
-\begin{theorem}
-For each integer $n>1$ there is a cycle through $U(n)$ whose second list also enumerates $U(n)$ without repetition if and only if $n$ is odd.
+\begin{theorem}\label{sun}
+For every integer $n>1$, a daisy chain on $U(n)$ exists if and only if $n$ is odd.
 \end{theorem}
+\begin{proof}
+For even $n$ all differences of units reduce to zero modulo two. For $P=p^e$ with $p$ odd, a generator $g$ of $U(P)$ maps to a generator modulo $p$ by surjectivity of reduction. Thus $1-g$ is a unit. The powers $g^j$, $0\le j<s=\varphi(P)$, have differences $(1-g)g^j$, including the wrap since $g^s=1$.
 
-The point of the construction is that a position in a short cycle can carry a full copy of another unit group. For example, take the short cycle $(1,2)$ modulo 3 and powers of 2 modulo 5. Chinese remaindering gives
-\[
-\begin{array}{c|rr|rr|rr|rr}
-\text{position}&0&1&0&1&0&1&0&1\\ \hline
-\bmod\ 3&1&2&1&2&1&2&1&2\\
-\bmod\ 5&1&4&2&3&4&1&3&2\\ \hline
-a\bmod 15&1&14&7&8&4&11&13&2\\
-\text{difference}&2&7&14&4&8&13&11&1
-\end{array}
-\]
-The last column includes the edge from 2 back to 1. All outgoing edges in the first position have one fixed first component, and all in the second have the other. Within each position the second component goes through all units.
-\newpage
-\section{Proof}
-If $n$ is even, every difference of units reduces to zero modulo two. A single edge already rules out the required cycle.
-
-For an odd prime power $P=p^e$ choose a generator $g$ of $U(P)$. Its image generates $U(p)$ since reduction is onto. In particular $1-g$ is a unit. With $s=\varphi(P)$ the cycle $g^0,\ldots,g^{s-1}$ works because its outgoing differences are $(1-g)g^j$, including the closing edge by $g^s=1$.
-
-Now suppose $a_0,\ldots,a_{r-1}$ works modulo odd $m>1$. Let $P$ be coprime to $m$ with $p\ge5$. In $U(mP)\simeq U(m)\times U(P)$ use the following order:
+Suppose $a_0,\ldots,a_{r-1}$ works modulo odd $m>1$, $r=\varphi(m)$. For a new prime power $P=p^e$ coprime to $m$ with $p\ge5$, use in $U(m)\times U(P)$ the list
 \[
  b_{jr+i}=(a_i,(-1)^i g^j),\quad 0\le i<r,\quad 0\le j<s .
 \]
-For each $i$ the second coordinates run through $U(P)$. The first coordinate of the outgoing difference is $a_i-a_{i+1\bmod r}$ and uniquely determines $i$. Its second coordinate is
+Each first coordinate occurs with every second coordinate. The first difference component determines $i$ uniquely. As $r$ is even by negation, its corresponding second component is
 \[
  \begin{cases}
  2(-1)^i g^j,&i<r-1,\\
  -(1+g)g^j,&i=r-1 .
  \end{cases}
 \]
-Indeed $r$ is even by pairing each unit with its negative. The next block starts at $g^{j+1}$, including $g^s=g^0$ at the last block. Both displayed multipliers are units since the reduction of $g$ has order $p-1>2$. Hence the differences enumerate the product as well.
+The latter formula also holds when $j=s-1$ and the next entry is $b_0$. Both multipliers are units since $g\bmod p$ has order $p-1>2$. This gives the required list by Chinese remaindering. Start with the smallest prime's full power and adjoin all the others. In particular 3 can occur only in the base step.
+\end{proof}
 
-Start with the smallest prime's full power in $n$ and adjoin the remaining prime powers in increasing order. The prime 3, if present, occurs only in the base step. This proves the theorem. \hfill$\square$
+The domain excludes $n=1$. If the zero ring is allowed, its unique element is a unit and is its own difference. For $n=15$ the construction gives
+\[
+\begin{array}{c|rr|rr|rr|rr}
+ a_i &1&14&7&8&4&11&13&2\\
+ a_i-a_{i+1}&2&7&14&4&8&13&11&1 .
+\end{array}
+\]
 
-\paragraph{Formal scope.} In the accompanying Lean file, \texttt{Sun.next} increments the index or returns zero. The theorem \texttt{Sun.daisy\_iff\_odd} uses two equivalences from $\mathrm{Fin}(\varphi(n))$ to the units and equates their values after coercion to the ring by the displayed difference rule. Lean 4.33.1 reports only \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}. The theorem concerns modular units. The finite-ring generalization is separate.
+\paragraph{History and scope.}
+Preece introduced daisy chains and proved the prime-power case \cite[pp.~297--299, Theorem 2.1]{preece}. His Theorem 5.1 gives a different conditional construction using cosets, including examples for products of three primes below 300. His next paper \cite[Note 1.2 and Theorem 3.1]{more} treats three-generator cases, including $105,165,195,231,255,273,315,345$. In Theorem 3.1 the orders of $x,y,-1$ are $\varphi(n)/6,3,2$, with extra coset and congruence conditions. Example 3.1 takes $x=19$, $y=16$ modulo 91. Preece and Vaughan \cite[pp.~78--79, 89--93]{four} define the direct-product listings used below, discuss refinements and lifts, and exhibit reorderable generators. Sun's Theorem 1.4 and Remark 1.4 \cite[p.~3]{sun} ask for the odd prime-power conclusion with the sole assumption that $n>2$ is odd. Theorem~\ref{sun} answers that precise question. Section 1 restates the already released proof \cite{v1}. The ordering and refinement criteria are the subject of this revision.
 
+\section{An exact test for each order}
+Let $R$ be a finite commutative ring with identity. Fix an internal direct product
+\[
+ G=R^\times=\langle z_1\rangle\times\cdots\times\langle z_k\rangle,
+ \qquad d_j=\operatorname{ord}(z_j)>1 .
+\]
+List $\prod_j z_j^{h_j}$, $0\le h_j<d_j$, like a counter, with digit 1 changing fastest. Thus the printed order in \cite{four} must be reversed for our convention. Put
+\[
+ c_i=\prod_{j=1}^i z_j,\qquad b_i=1-c_i,\qquad B=b_k,\qquad
+ H_i=\langle z_{i+1},\ldots,z_k\rangle,\quad H_0=G .
+\]
+All differences and the expressions $1-c_i$ use the ring operations.
+
+\begin{theorem}[Prefix criterion]\label{prefix}
+The displayed order gives a daisy chain if and only if $B\in G$ and
+\begin{equation}\label{test}
+ B^{-1}b_i\in H_i\qquad (1\le i<k).
+\end{equation}
+\end{theorem}
+\begin{proof}
+A carry through digit $i$ multiplies the current vertex by $c_i$, since resetting a maximal digit also multiplies by its generator. Include the wrap in class $k$. The outgoing difference for a vertex $x$ of class $i$ is $b_i x$. Let $a$ be the final vertex. Then $A_i=aH_i$ fixes the first $i$ digits at their maximal values. The classes are $A_{i-1}\setminus A_i$ for $i<k$, and $A_{k-1}$ for the last class. All are nonempty.
+
+If \eqref{test} holds, division of every difference by $B$ gives a permutation on each class, since multiplication by $H_i$ preserves $A_{i-1}$ and $A_i$. In the last class this is the identity.
+
+Conversely every $b_i$ is a unit because it occurs times a unit. After the first class, the unused differences are $b_1 A_1$. The nonempty next image is contained in both $b_1 A_1$ and $b_2 A_1$, so those cosets are equal. Recursively the unused differences after class $i<k$ are $b_i A_i$, and $b_i A_i=b_{i+1} A_i$. Hence $b_i/b_{i+1}\in H_i$. Multiplying these ratios and using the nesting of the $H_i$ gives \eqref{test}. For $k=1$ only the condition on $B$ remains.
+\end{proof}
+
+\paragraph{Relation to the four-generator problem.}
+Preece and Vaughan \cite[\S6, pp.~92--93]{four} give two working orders modulo $571$ and seven sets of generators for which all six permutations of the three slower digits work. They point out the absence of a general test for reordering. Theorem~\ref{prefix} supplies this test for an arbitrary number of independent cyclic factors. Its hypotheses on independence and on the listing convention are essential to this interpretation.
+
+\paragraph{Counting successful orders.}
+The product of a prefix and the subgroup generated by its complement depend only on the subset $I$ in the prefix. If $B$ is a nonunit there are no orders. Otherwise call a nonempty subset good if its version of \eqref{test} holds, including the full set which passes automatically. Set
+\[
+ W(\varnothing)=1,\qquad
+ W(I)=\mathbf1_{\{I\text{ good}\}}\sum_{j\in I}W(I\setminus\{j\}).
+\]
+Removing the last element proves the recurrence. The full value counts the desired orders. With subset tests supplied, it takes $O(k2^k)$ additions, without enumerating all $k!$ orders. For the seven examples in \cite[Section 6]{four}, with $n=225,261,275,279,315,319,341$, the test gives exactly six orders each, all keeping $-1$ fastest. For $n=91$ the published tuple $(8,79,27,16)$ in slowest-first notation has exactly three successful orders, written fastest first as
+\[
+ (16,27,79,8),\quad (16,27,8,79),\quad (16,8,27,79).
+\]
+
+\section{Merging and splitting}
+\begin{corollary}\label{refine}
+In a successful order two adjacent generators may be merged into their product precisely when their orders are coprime. A proposed split $f=uv$ into two independent cyclic factors, $u$ faster than $v$, preserves the property precisely when
+\[
+  (1-Fu)/B\in\langle v,\ \text{the factors slower than } f\rangle ,
+\]
+where $F$ is the product of the factors faster than $f$.
+\end{corollary}
+\begin{proof}
+The order of the product of independent generators is the least common multiple of their orders. This gives the necessity for a merger, and for coprime orders the new generator spans the old pair of factors. All retained tests are unchanged and the test separating that pair disappears. Reversing this argument gives the split rule.
+\end{proof}
+Every ordered coprime factorization $d=ab$ of $d=\operatorname{ord}(f)$ gives one split inside $\langle f\rangle$: choose $u=f^j$ with $j=1\bmod a$, $j=0\bmod b$, and $v=f^{1-j}$. This enumerates the candidates for any position.
+
+If $f$ is slowest, the ratio in the corollary can equal neither $1$ nor $v^{-1}$, since either would force $v=1$. Thus a nontrivial order with more than one generator cannot end with a slowest generator of order two. For $\operatorname{ord}(v)=3$, only $v$ remains, so
+\[
+ 1-Fu=v(1-Fuv)\quad\Longleftrightarrow\quad
+ (v-1)\big(F+(vf)^{-1}\big)=0 .
+\]
+Indeed factor $(1-v)(1-(1+v)Fu)$ and use $(1-v)(1+v+v^2)=0$ followed by multiplication by a unit. If $\operatorname{ord}(f)=3h$ with $h>1$ and $3\nmid h$, this gives Rules 1 and 2 of \cite[pp.~90--91]{four}. For $h\equiv1\bmod3$ take $v=f^h$ and $(vf)^{-1}=f^{2h-1}$. For $h\equiv2\bmod3$ take $v=f^{2h}$ and $(vf)^{-1}=f^{h-1}$. In the latter case the annihilators of $v-1$ and $f^h-1$ agree since each order-three element is the square of the other.
+
+\paragraph{Counting all successful coarsenings.}
+For a fixed successful order put $C(0)=1$. For $1\le j\le k$ set
+\[
+ C(j)=\sum_{\substack{0\le i<j\\d_{i+1},\ldots,d_j\ \text{pairwise coprime}}} C(i).
+\]
+Then $C(k)$ counts the partitions into consecutive blocks that can each be merged into one generator. In a block, the product has order the least common multiple of its orders, whereas the subgroup has size their product. Equality is precisely pairwise coprimality. Every such block can be merged by successive applications of Corollary~\ref{refine}, with every intermediate order successful. Deleting the last block gives the recurrence. If $\ell_j$ is the smallest admissible $i$, the admissible indices are exactly $[\ell_j,j-1]$. Thus prefix sums evaluate the recurrence with one subtraction and one addition per position after these cutoffs are known. Given the distinct prime divisors of each order, maintain the last position of each prime and take $\ell_j$ as the larger of $\ell_{j-1}$ and the greatest previous position of a prime dividing $d_j$, starting at zero. This also handles a single cyclic factor. We count block partitions, so different sequences of pairwise mergers producing the same blocks count once.
+
+\section{A family with all slow permutations}
+Write $n=\prod_{i=1}^k P_i$ with $P_i=p_i^{e_i}$ powers of distinct odd primes. Put a power of 3 first if present. Let $g_i$ generate $U(P_i)$ and $d_i=\varphi(P_i)$. In Chinese remainder coordinates choose
+\[
+ z_1=(g_1,\zeta_2,\ldots,\zeta_k),\qquad
+ z_i=(1,\ldots,1,g_i,1,\ldots,1)\quad(i>1),
+\]
+with $g_i$ in coordinate $i$ and $\zeta_i^{d_1}=1$.
+\begin{theorem}\label{fam}
+These generators form a direct product with orders $d_i$. All $(k-1)!$ orders keeping $z_1$ fastest work precisely when
+\begin{equation}\label{ztest}
+ \zeta_i\not\equiv1,\ g_i^{-1}\pmod{p_i}\quad(i>1).
+\end{equation}
+No other order can work. Taking all $\zeta_i=-1$ always succeeds. The number of factors is minimal, and if $3\mid n$ the number of successful permutations is maximal among all such generating sets of size $k$.
+\end{theorem}
+\begin{proof}
+The first coordinate determines the exponent of $z_1$, then each other coordinate determines the corresponding exponent. The power conditions give the stated orders. The first generator must be $z_1$, since all others give a nonunit first difference. For any prefix containing $z_1$, its expression $1-c_i$ agrees with $B$ in every coordinate already included. In an omitted coordinate $j$ its value is $1-\zeta_j$, while $B$ has value $1-\zeta_jg_j$. This proves \eqref{ztest} by Theorem~\ref{prefix}. The choice $-1$ works since $p_i\ge5$ for $i>1$.
+
+The quotient of $U(n)$ by squares has dimension $k$ over $\mathbb F_2$, proving minimality. If $3\mid n$, every nonempty prefix product must be $-1$ modulo three because $1-c_i$ is a unit. Only the fastest generator is then $-1$ modulo three. This specifies the fastest generator independently of the order and gives the upper bound.
+\end{proof}
+
+For example, modulo $15015=3\cdot5\cdot7\cdot11\cdot13$, the tuple
+$(15014,6007,6436,1366,6931)$ works with all 24 permutations of the last four entries. Forgetting any nonempty subset of the slower prime-power coordinates makes their generators trivial and preserves all other orders and the chain property, giving weak lifts in the terminology of \cite[Section 5]{four}. The condition $3\mid n$ in the permutation bound is meaningful. Both orders of $16,63$ work modulo 73.
+
+\paragraph{How many lists this gives.}
+For a fixed choice of the first prime power, the number of distinct directed lists starting at one in this family, counting all primitive roots, allowed twists and slow orders, is
+\[
+ (k-1)!\prod_{i=1}^k\varphi(d_i)
+ \prod_{i=2}^k \gcd(d_1,p_i^{e_i-1})
+ \left(\gcd(d_1,p_i-1)-1-\mathbf1_{p_i-1\,\mid\,d_1}\right).
+\]
+The condition $\zeta_i^{d_1}=1$ gives a cyclic subgroup whose reduction modulo $p_i$ has order $\gcd(d_1,p_i-1)$ and kernel of size $\gcd(d_1,p_i^{e_i-1})$. Reduction always excludes the identity and excludes $g_i^{-1}$ exactly when its order $p_i-1$ divides $d_1$. This proves the count. The first step reveals $z_1$. Thereafter the entry at the product of the preceding orders, counting from zero, reveals each new generator and its nontrivial coordinate. Thus there is no duplication in this count. We do not classify lists up to reversal or multiplication by an arbitrary unit.
+
+\section{Verification and credits}
+\paragraph{What is formal.}
+The public Lean 4.33.1 result \texttt{Sun.daisy\_iff\_odd} uses two equivalences from $\mathrm{Fin}(\varphi(n))$ to the units. Its successor \texttt{Sun.next} includes the wrap in Theorem~\ref{sun}. In the new files, \texttt{DaisyOrder.Flag.criterion} proves the subgroup test for an abstract nested flag, and \texttt{DaisyOrder.ring\_criterion} handles coercion into a commutative ring. The recursive constructors \texttt{single} and \texttt{prepend} build mixed-radix counters from finite cyclic factors, including every carry. The theorem \texttt{DaisyOrder.Wheel.criterion} transports the counter through a multiplicative equivalence to $R^\times$ and permits a fixed rescaling of its vertices. Its digits use $g^{h+1}$ so a maximal digit equals one. Multiplying by the inverse product of the generators gives the convention in Section 2. Level $j$ in Lean fixes the first $j+1$ coordinates at one after normalization. The constructor and theorem statements give the mixed-radix instances for each finite product. The interpretation above, the corollaries, the family and the counts are written arguments. A separate paper treats noncyclic ring factors without using this criterion.
+
+\paragraph{Finite comparisons.}
+Direct enumeration gave agreement on 31,639 generator orders in 6,115 direct decompositions for $3\le n\le90$, of which 1,049 orders work. The independent script \texttt{cycles.py} checked 2,084 splits, 736 adjacent positions (342 coprime mergers) and the order-three criterion in 256 cases. It also checked the seven six-order examples and the two orders modulo $571$ in \cite[\S6]{four}, as well as the cases $91$ and $73$ above. These finite comparisons supplement the proofs.
+
+\paragraph{Scope of the public record.}
+The \href{https://certxiv.org/api/v1/papers/certxiv:2612.00061v1}{version-one record} reports a successful sandboxed Lean 4.33.1 replay at source revision \texttt{1ea904cd8f}. That result covers Theorem~\ref{sun}. The ordering results and subsequent calculations were added later. The local checks for this revision report the axiom lists for the modular theorem and the ordering criterion separately.
+
+\paragraph{Contributions.}
+Willy Nilsson directed the project. ChatGPT/Codex developed the construction, general criterion, checks, formalization and writing. The earlier theorem has a public certificate \cite{v1}. The new material has been checked locally. No new public verification, independent human validation or exhaustive historical priority assertion is implied.
 \small
-\paragraph{Contributions.} Willy Nilsson directed the project. ChatGPT/Codex developed the proof, formalization, checks and manuscript. No personal proof verification by Nilsson or external review is asserted. The historical search is incomplete.
 \begin{thebibliography}{9}
 \bibitem{preece} D. A. Preece, \href{https://ajc.maths.uq.edu.au/pdf/41/ajc_v41_p297.pdf}{Daisy chains---a fruitful combinatorial concept}, Australas. J. Combin. 41 (2008), 297--316.
 \bibitem{more} D. A. Preece, \href{https://ajc.maths.uq.edu.au/pdf/45/ajc_v45_p157.pdf}{Daisy chains with three generators}, Australas. J. Combin. 45 (2009), 157--174.
 \bibitem{four} D. A. Preece and E. R. Vaughan, \href{https://ajc.maths.uq.edu.au/pdf/49/ajc_v49_p077.pdf}{Daisy chains with four generators}, Australas. J. Combin. 49 (2011), 77--93.
-\bibitem{sun} Z.-W. Sun, \href{https://arxiv.org/abs/1309.1679}{Some new problems in additive combinatorics}, arXiv:1309.1679, p. 3.
+\bibitem{sun} Z.-W. Sun, \href{https://arxiv.org/abs/1309.1679v9}{Some new problems in additive combinatorics}, Nanjing Univ. J. Math. Biquarterly 36 (2019), 134--155. Preprint p.~3.
+\bibitem{v1} W. Nilsson (project direction) and ChatGPT/Codex (technical work), \href{https://certxiv.org/abs/certxiv:2612.00061v1}{A daisy chain for every odd modulus}, certXiv:2612.00061v1, 2026. \href{https://github.com/WillyNilsson/daisy-chains-lean/tree/1ea904cd8fa8d47947449047a052dff5b405bae0}{Source}.
 \end{thebibliography}
 \end{document}

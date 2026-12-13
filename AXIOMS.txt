@@ -1,0 +1,15 @@
+DaisyChains.lean
+'Sun.reduced_residue_cycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sun.daisy_iff_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Prefix.lean
+'DaisyOrder.Flag.criterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DaisyOrder.ring_criterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Wheel.lean
+'DaisyOrder.digit_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DaisyOrder.prepend' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DaisyOrder.Wheel.criterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Target.lean
+'Sun.daisy_iff_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
