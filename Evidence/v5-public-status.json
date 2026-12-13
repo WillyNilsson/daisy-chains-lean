@@ -1,0 +1,13 @@
+{
+  "request_url": "https://certxiv.org/api/v1/papers/certxiv:2612.00061",
+  "requested_at_utc": "2026-12-13T21:40:03.756965+00:00",
+  "response_body_sha256": "67808d6b73936d59abba38422a669552e72a196e55d29d34817f4abee6a19586",
+  "paper_id": "certxiv:2612.00061",
+  "version": 5,
+  "source_commit": "083ace8fb036529d0ed8df221a66b7d1a12f2afe",
+  "tcb_grade": "TCB-0",
+  "track": "verified",
+  "tcb_notes": "Sandboxed replay verified (Lean 4 (v4.33.1), commit 083ace8fb0, job job-c2ecf762c34c).",
+  "review_id": "rev-4f57086f9e42",
+  "scope": "Public version-five status only; not a version-six replay."
+}

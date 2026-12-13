@@ -1,5 +1,11 @@
 # Revision history and reproduction
 
+## Version 6: explicit internal split and current evidence bindings
+
+The split corollary now displays `<f> = <u> × <v>` as an internal subgroup equality, with `f = uv` and nontrivial factors. Coprimality is derived. The proof explains why the full direct-product parametrization and every old prefix test survive, so only the separating test is new. The abstract names the finite commutative ring unit group, and a paragraph beside the prefix theorem spells out the external-product equivalence, rescaling, level indexing and unit witnesses used by `Wheel.criterion`.
+
+The README now attributes rebuilt-coordinate checks to `verify_family.py`, distinguishes the asserted recurrence comparisons from the printed 1,877 aggregate, and points to a current version-six inventory covering both programs. Older records remain verbatim and are labeled historical. The public base is `083ace8fb036529d0ed8df221a66b7d1a12f2afe`, version 5, with the observed TCB-0 venue job `job-c2ecf762c34c`. All proof/build inputs and numerical programs are unchanged; only PDF typesetting and byte/hash identity checks were performed for version 6.
+
 ## Version 5: response to the version-four AI review
 
 The abstract includes the necessary unit condition on B, including the single-factor case. The order-two obstruction follows directly from the last proper-prefix test for any independent generator orders; nontrivial coprime splits require both factors greater than one. Historical context includes Preece’s conditional two-prime-power constructions and the precise printed page for the modulo-91 tuple. Finite checks now evaluate both counting recurrences and include the five-lift modulo-275 case. All Lean sources and dependency pins are unchanged.

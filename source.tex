@@ -23,13 +23,13 @@
 \setlength{\parindent}{1.1em}
 \setlength{\parskip}{.23em}
 \author{Willy Nilsson\quad{\small(project direction)}\\[3pt]\small Technical work and manuscript by ChatGPT/Codex}
-\date{13 December 2026 \quad $\cdot$ \quad Revision 5}
+\date{13 December 2026 \quad $\cdot$ \quad Revision 6}
 
 \title{A daisy chain for every odd modulus\\[4pt]\large Ordering, merging and splitting the generators}
 \begin{document}
 \maketitle
 \begin{abstract}
-A circular ordering of the units modulo $n$ is a daisy chain if its successive differences also list the units once each. For $n>1$ we give the all-odd construction conjectured by Zhi-Wei Sun. For mixed-radix counter listings obtained from a nonempty direct product of cyclic groups we characterize all successful generator orders: $B=1-\prod_j z_j$ must be a unit, and one subgroup test must hold for each proper prefix. This addresses the reordering question raised by Preece and Vaughan. A binary coprime split in an already successful order requires one additional subgroup test; successive tests handle a multiway refinement. An explicit family uses the least possible number of cyclic factors. When $3\mid n$, its successful twists attain the largest possible number of successful permutations for that number of factors.
+A circular ordering of the units modulo $n$ is a daisy chain if its successive differences also list the units once each. For $n>1$ we give the all-odd construction conjectured by Zhi-Wei Sun. For mixed-radix counter listings of the unit group of a finite commutative ring, given as a nonempty internal direct product of nontrivial cyclic groups, we characterize all successful generator orders: $B=1-\prod_j z_j$ must be a unit, and one subgroup test must hold for each proper prefix. This addresses the reordering question raised by Preece and Vaughan. An internal binary split of one cyclic factor in an already successful order requires one additional subgroup test; successive tests handle a multiway refinement. An explicit family uses the least possible number of cyclic factors. When $3\mid n$, its successful twists attain the largest possible number of successful permutations for that number of factors.
 \end{abstract}
 
 \section{A short proof of the existence theorem}
@@ -93,6 +93,9 @@ If \eqref{test} holds, division of every difference by $B$ gives a permutation o
 Conversely every $b_i$ is a unit because it occurs times a unit. After the first class, the unused differences are $b_1 A_1$. The nonempty next image is contained in both $b_1 A_1$ and $b_2 A_1$, so those cosets are equal. Recursively the unused differences after class $i<k$ are $b_i A_i$, and $b_i A_i=b_{i+1} A_i$. Hence $b_i/b_{i+1}\in H_i$. Multiplying these ratios and using the nesting of the $H_i$ gives \eqref{test}. For $k=1$ only the condition on $B$ remains.
 \end{proof}
 
+\paragraph{Correspondence with the formal criterion.}
+In \texttt{DaisyOrder.Wheel.criterion}, take the recursively constructed external product of the cyclic factors and the multiplicative equivalence $e$ that multiplies their coordinates. The internal direct-product hypothesis makes $e$ bijective. The constructors \texttt{single} and \texttt{prepend} use digits $z_i^{h_i+1}$; rescaling by $c_k^{-1}$ gives the present counter. Their top level is $k-1$, and at zero-based level $j$ the carry multiplier maps to $c_{j+1}$ while the level subgroup maps to $H_{j+1}$. The theorem's final unit witness is therefore $B$, and its remaining membership conditions are exactly \eqref{test}. Conversely $B\in G$ and \eqref{test} make every $b_i$ a unit, since $b_i=B(B^{-1}b_i)$; these supply all the unit witnesses required in Lean. This is the explicit written specialization of the checked wheel theorem, without an additional formal declaration.
+
 \paragraph{Relation to the four-generator problem.}
 Preece and Vaughan \cite[\S6, pp.~92--93]{four} give two working orders modulo $571$ and seven sets of generators for which all six permutations of the three slower digits work. They point out the absence of a general test for reordering. Theorem~\ref{prefix} supplies this test for an arbitrary number of independent cyclic factors. Its hypotheses on independence and on the listing convention are essential to this interpretation.
 
@@ -109,16 +112,29 @@ Removing the last element proves the recurrence. The full value counts the desir
 
 \section{Merging and splitting}
 \begin{corollary}\label{refine}
-In a successful order two adjacent generators may be merged into their product precisely when their orders are coprime. A proposed split $f=uv$ into two independent cyclic factors, $u$ faster than $v$, preserves the property precisely when
+In a successful order two adjacent generators may be merged into their product precisely when their orders are coprime. For a split, suppose the original cyclic factor has the internal decomposition
+\[
+        \langle f\rangle=\langle u\rangle\times\langle v\rangle
+        \quad\text{inside }G,\qquad f=uv,\qquad
+        \operatorname{ord}(u),\operatorname{ord}(v)>1.
+\]
+Thus both new factors lie inside the old factor; their orders are necessarily coprime. Replacing $f$ by $u,v$, with $u$ faster than $v$, preserves the daisy-chain property precisely when
 \[
   (1-Fu)/B\in\langle v,\ \text{the factors slower than } f\rangle ,
 \]
 where $F$ is the product of the factors faster than $f$.
 \end{corollary}
 \begin{proof}
-The order of the product of independent generators is the least common multiple of their orders. This gives the necessity for a merger, and for coprime orders the new generator spans the old pair of factors. All retained tests are unchanged and the test separating that pair disappears. Reversing this argument gives the split rule.
+The order of the product of independent generators is the least common multiple of their orders. A merger must still enumerate the same group, so this order must equal the product of the two orders. This is equivalent to coprimality. In that case the new generator spans the old pair of factors, all retained tests are unchanged and the test separating the pair disappears.
+
+For the proposed internal split, the subgroup equality and $f=uv$ give
+\[
+ \operatorname{ord}(f)=\operatorname{ord}(u)\operatorname{ord}(v)
+ =\operatorname{lcm}\bigl(\operatorname{ord}(u),\operatorname{ord}(v)\bigr),
+\]
+so the two orders are coprime. Since $\langle f\rangle$ was independent of all the other digit factors, its internal refinement preserves their unique product representation. The product of all generators, and hence $B$, is unchanged. Before the split position, the slower subgroup is unchanged because $\langle u,v\rangle=\langle f\rangle$; after both new digits the prefix product and the slower subgroup are also unchanged. Exactly one proper prefix is added, ending at $u$, and its test is the displayed condition. Theorem~\ref{prefix} therefore proves both directions. The equations $f=uv$ and $\langle u\rangle\cap\langle v\rangle=\{1\}$ alone are insufficient: without containment in $\langle f\rangle$, the new factors could overlap another digit factor.
 \end{proof}
-Every ordered coprime factorization $d=ab$ with $a,b>1$ of $d=\operatorname{ord}(f)$ gives one split inside $\langle f\rangle$: choose $u=f^j$ with $j=1\bmod a$, $j=0\bmod b$, and $v=f^{1-j}$. This enumerates the candidates for any position.
+Every ordered coprime factorization $d=ab$ with $a,b>1$ of $d=\operatorname{ord}(f)$ gives one split inside $\langle f\rangle$: choose $u=f^j$ with $j=1\bmod a$, $j=0\bmod b$, and $v=f^{1-j}$. Conversely every internal binary split has these coprime orders and these CRT projections. This enumerates the candidates for any position.
 
 The last proper-prefix test also gives an obstruction for an arbitrary successful order with $k>1$. Write $v=z_k$ and $C=\prod_{j<k}z_j$. It requires $(1-C)/(1-Cv)\in\langle v\rangle$. Equality to $1$ implies $C(v-1)=0$, hence $v=1$ because $C$ is a unit. Equality to $v^{-1}$ implies $v=1$ directly after multiplication by $v(1-Cv)$. Thus the slowest generator cannot have order two, regardless of the orders of the preceding generators. If $f$ is slowest in the split corollary, take $C=Fu$. For $\operatorname{ord}(v)=3$, only $v$ remains, so
 \[
@@ -176,10 +192,10 @@ The public Lean 4.33.1 result \texttt{Sun.daisy\_iff\_odd} uses two equivalences
 Direct enumeration gave agreement on 31,639 generator orders from 6,115 unordered tuples of generators with a unique product representation for $3\le n\le90$, of which 1,049 orders work. Different primitive generators can describe the same cyclic subgroup, so 6,115 is not a count of distinct subgroup decompositions. The script \texttt{cycles.py} checked 2,084 splits, 736 adjacent positions (342 coprime mergers) and the order-three criterion in 256 cases, and asserts all seven aggregate totals. It also checked the seven six-order examples and the two orders modulo $571$ in \cite[\S6]{four}, as well as the cases $91$ and $73$ above. The independent direct-cycle checker \texttt{verify\_family.py} now exhausts every primitive root and power-admissible twist for 12 small prime-power tuples, including single factors: 575 generating tuples give 1,843 tested orders and 309 distinct successful lists, matching the formula in each case without duplication. It retains the modulo-15 negative control and all 24 orders modulo 15015, and checks 41 rebuilt counters after dropping slower coordinates. A separate control verifies that termwise reduction retains repetitions. The additional tuple $(11,25)$ exercises five distinct lifts of each admissible residue and contributes 320 generating tuples, 640 orders and 160 successful lists. The script \texttt{cycles.py} independently compares the subset recurrence with all 6,115 permutation counts and the block recurrence with 1,877 direct block partitions across the 1,049 successful orders. These finite comparisons supplement the general proofs.
 
 \paragraph{Scope of the public record.}
-The \href{https://certxiv.org/abs/certxiv:2612.00061v3}{version-three record} reports TCB-0 verification at source revision \texttt{bc25d1614b}. Its venue job \texttt{job-c9852393d83c} compiled all four local Lean modules, recorded 27 theorem declarations, and replayed those modules with Lean's kernel against pinned imported objects. All four proof sources and the dependency pins are unchanged in this revision. The interpretation and further written results remain bounded by the formal scope above. The repository records the venue receipt, precise source hashes, additional finite checks and a page-by-page audit of the historical passages cited here.
+The \href{https://certxiv.org/abs/certxiv:2612.00061v3}{version-three record} reports TCB-0 verification at source revision \texttt{bc25d1614b}. Its venue job \texttt{job-c9852393d83c} compiled all four local Lean modules, recorded 27 theorem declarations, and replayed those modules with Lean's kernel against pinned imported objects. The version-five public record also reports TCB-0 at source \texttt{083ace8fb0}, in job \texttt{job-c2ecf762c34c}. All four proof sources, dependency pins and both numerical programs are unchanged in this revision; no new Lean or finite-program run is claimed. The interpretation and further written results remain bounded by the formal scope above. The repository records the venue receipt, precise source hashes, additional finite checks and a page-by-page audit of the historical passages cited here.
 
 \paragraph{Contributions.}
-Willy Nilsson directed the project. ChatGPT/Codex developed the construction, general criterion, checks, formalization and writing. Versions four and five respond to the preceding AI reviews by making the hypotheses and projection statements explicit and extending the finite counting tests. The venue's formal verification covers the named Lean statements. Independent human validation and exhaustive historical priority review have not been performed.
+Willy Nilsson directed the project. ChatGPT/Codex developed the construction, general criterion, checks, formalization and writing. Versions four and five respond to the preceding AI reviews by making the hypotheses and projection statements explicit and extending the finite counting tests. Revision six makes the internal split hypothesis and the wheel correspondence explicit without changing those proofs or programs. The venue's formal verification covers the named Lean statements. Independent human validation and exhaustive historical priority review have not been performed.
 \small
 \begin{thebibliography}{9}
 \bibitem{preece} D. A. Preece, \href{https://ajc.maths.uq.edu.au/pdf/41/ajc_v41_p297.pdf}{Daisy chains---a fruitful combinatorial concept}, Australas. J. Combin. 41 (2008), 297--316.

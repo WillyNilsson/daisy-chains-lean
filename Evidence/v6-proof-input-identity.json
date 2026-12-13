@@ -1,0 +1,76 @@
+{
+  "public_base_commit": "083ace8fb036529d0ed8df221a66b7d1a12f2afe",
+  "public_base_tree": "8835a39542ceec70476cb2920fafef0d0b6a9648",
+  "unchanged_proof_build_and_numeric_inputs": [
+    {
+      "path": "DaisyChains.lean",
+      "sha256": "cca5829588f696d1f0566e80e558539c06e11f7c1838c162825c1e72c442f51c"
+    },
+    {
+      "path": "Prefix.lean",
+      "sha256": "415a93d93d0fd506ce1a56b8f16d8d63b96d38144b9adbfdc0b83be0b5630405"
+    },
+    {
+      "path": "Wheel.lean",
+      "sha256": "01ba7487a39636a7c4c082f6f1139406fc7f8f6d1f34c090ec8912e4d38d4cbe"
+    },
+    {
+      "path": "Target.lean",
+      "sha256": "591b903e83e5041867a5c1ae5b5f8b4bae3c40a8a4df19a74e2a36e23ec637af"
+    },
+    {
+      "path": "certxiv.json",
+      "sha256": "9dde11199603b60fb4a0c652869cec97d68c5da67aacb8e52880a486ce0c5a19"
+    },
+    {
+      "path": "lake-manifest.json",
+      "sha256": "d51af914822b2820beb5c9ef9116bb0ea1284100ddec9b406e7d05ce495582ad"
+    },
+    {
+      "path": "lakefile.toml",
+      "sha256": "655c32e1a4222d467931f1add40d4ab38227c1da3cf177f2e957459c7255144e"
+    },
+    {
+      "path": "lean-toolchain",
+      "sha256": "3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71"
+    },
+    {
+      "path": "cycles.py",
+      "sha256": "bf2a2917749b39d19f7f12d665e9f8adfbc1928bb328444142c954f46906b592"
+    },
+    {
+      "path": "verify_family.py",
+      "sha256": "4b3d4d66006fd27fb2f905015f199815f9d55f47d07c80028a6c11f005b01854"
+    }
+  ],
+  "all_ten_inputs_unchanged": true,
+  "new_lean_run": false,
+  "new_finite_program_run": false,
+  "scope": "Written internal-refinement clarification, local formal correspondence, and evidence indexing only; previous verification records retain their version-specific scope.",
+  "manuscript": {
+    "source.tex": "a45a4ac694ebe687cd2caaf7bff7cca33c0b4961f4fdcd8c20e288e413e9e9e1",
+    "source.pdf": "3db7c52182f3330864cce23de0e433f8542ca792ec2e097ab521a5c5e5725dff"
+  },
+  "pdf_pages": 6,
+  "typesetting_log_sha256": "625f658167cf62be67de936e0eaee663b74b6c1532e0f469484e341d7a2aec76",
+  "visual_review": {
+    "pages_inspected": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "final_changed_page_reinspected": [
+      6
+    ],
+    "result": "PASS: no clipping, missing glyphs, overlaps or bad section transitions observed."
+  },
+  "venue_v6_status": "not submitted by this preparation task",
+  "bounded_ai_source_cross_review": {
+    "scope": "Internal split proof and local Wheel.criterion correspondence, checked against actual single/prepend/digit_val and ring_criterion definitions.",
+    "finding": "No semantic mismatch found.",
+    "review_type": "Second ChatGPT/Codex agent source-only review; not independent human review and not a new execution."
+  }
+}
